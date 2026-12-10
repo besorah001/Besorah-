@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bambi's Signature | Luxury Storefront</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Liquid Glass Ambient Background -->
+  <div class="liquid-bg">
+    <div class="orb orb-pink"></div>
+    <div class="orb orb-cream"></div>
+    <div class="orb orb-rose"></div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="glass-nav">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <h1>Bambi's Signature</h1>
+    </div>
+    <nav class="nav-actions">
+      <button id="btn-store-view" class="nav-btn active">Storefront</button>
+      <button id="btn-admin-view" class="nav-btn">Admin</button>
+      <button id="btn-open-cart" class="cart-pill">
+        <span>Bag</span>
+        <span id="cart-badge" class="badge">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- STOREFRONT VIEW -->
+  <main id="storefront-section" class="container">
+    <section class="hero glass-panel">
+      <p class="eyebrow">UNIBEN • EKEHUAN CAMPUS</p>
+      <h2>Curated Elegance, Delivered to Your Campus Doorstep.</h2>
+      <p class="hero-sub">Browse our signature collection, add items to your bag, and check out seamlessly via WhatsApp.</p>
+    </section>
+
+    <div class="section-header">
+      <h3>Featured Collection</h3>
+      <span id="product-count" class="muted-text">0 Items</span>
+    </div>
+
+    <div id="product-grid" class="product-grid">
+      <!-- Products injected dynamically via script.js -->
+    </div>
+  </main>
+
+  <!-- ADMIN PANEL VIEW -->
+  <main id="admin-section" class="container hidden">
+    <!-- Admin Login Gate -->
+    <div id="admin-login-box" class="glass-panel admin-gate">
+      <h3>Admin Studio Access</h3>
+      <p class="muted-text">Enter your seller PIN to add products or update prices. (Default PIN: <strong>1234</strong>)</p>
+      <div class="pin-row">
+        <input type="password" id="admin-pin-input" placeholder="Enter PIN" maxlength="8" />
+        <button id="btn-unlock-admin" class="btn-primary">Unlock</button>
+      </div>
+      <p id="pin-error" class="error-text hidden">Incorrect PIN. Try again.</p>
+    </div>
+
+    <!-- Unlocked Admin Dashboard -->
+    <div id="admin-dashboard" class="hidden">
+      <div class="glass-panel admin-form-card">
+        <div class="admin-top-bar">
+          <h3>Add New Product</h3>
+          <button id="btn-lock-admin" class="btn-ghost">Lock Studio</button>
+        </div>
+        <form id="add-product-form" class="admin-form">
+          <div class="form-group">
+            <label for="prod-name">Product Name</label>
+            <input type="text" id="prod-name" placeholder="e.g., Signature Silk Gloss Set" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="prod-price">Price (₦ Naira)</label>
+              <input type="number" id="prod-price" placeholder="e.g., 15000" min="1" required />
+            </div>
+            <div class="form-group">
+              <label for="prod-category">Category / Tag</label>
+              <input type="text" id="prod-category" placeholder="e.g., Beauty, Fashion, Hair" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="prod-image-file">Upload Product Photo (from Phone or PC)</label>
+            <input type="file" id="prod-image-file" accept="image/*" />
+            <small class="muted-text">Or paste an image URL below if hosted online:</small>
+            <input type="url" id="prod-image-url" placeholder="https://example.com/photo.jpg" />
+          </div>
+
+          <button type="submit" class="btn-primary full-width">+ Add Product to Store</button>
+        </form>
+      </div>
+
+      <div class="glass-panel admin-list-card">
+        <h3>Manage Inventory & Update Prices</h3>
+        <p class="muted-text">Edit any price below and click <strong>Save Price</strong> to update your storefront immediately.</p>
+        <div id="admin-product-list" class="admin-product-list">
+          <!-- Admin product rows injected via script.js -->
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- SLIDE-OVER SHOPPING CART DRAWER -->
+  <div id="cart-overlay" class="overlay hidden"></div>
+  <aside id="cart-drawer" class="cart-drawer">
+    <div class="cart-header">
+      <h3>Your Shopping Bag</h3>
+      <button id="btn-close-cart" class="close-btn">&times;</button>
+    </div>
+
+    <div id="cart-items-container" class="cart-items">
+      <!-- Cart items injected via script.js -->
+    </div>
+
+    <div class="cart-footer">
+      <div class="checkout-details">
+        <label for="customer-name">Your Name</label>
+        <input type="text" id="customer-name" placeholder="Enter your name" />
+
+        <label for="delivery-note">Campus Hostel / Delivery Note</label>
+        <input type="text" id="delivery-note" placeholder="e.g., Hall 1, Ekehuan Campus" />
+      </div>
+
+      <div class="total-row">
+        <span>Total Amount</span>
+        <strong id="cart-total">₦0</strong>
+      </div>
+
+      <button id="btn-whatsapp-checkout" class="btn-whatsapp">
+        Checkout on WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
